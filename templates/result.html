@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Career Guidance Report</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f2f4f8;
+            color: #333;
+        }
+        .wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 800px;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 24px;
+            color: #1e3c72;
+            text-align: center;
+        }
+        h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #2a5298;
+        }
+        h3 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #444;
+        }
+        .summary {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2a5298;
+        }
+        .summary p {
+            margin: 4px 0;
+            font-size: 14px;
+        }
+        .pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: #e3ebff;
+            color: #1e3c72;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        ul {
+            margin-top: 4px;
+            padding-left: 18px;
+            font-size: 14px;
+        }
+        li { margin-bottom: 4px; }
+        a.back-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 14px;
+            text-decoration: none;
+            color: #2a5298;
+        }
+        a.back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="card">
+        <h1>Career Guidance Report</h1>
+
+        <div class="summary">
+            <p><strong>Name:</strong> {{ name }}</p>
+            <p><strong>Education:</strong> {{ education }}</p>
+            <p><strong>Your Interests:</strong> {{ interests }}</p>
+            <p><strong>Predicted Career Path:</strong> <span class="pill">{{ domain }}</span></p>
+        </div>
+
+        <h3>Recommended Careers</h3>
+        <ul>
+            {% for c in careers %}
+            <li>{{ c }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Suggested Courses</h3>
+        <ul>
+            {% for c in courses %}
+            <li>{{ c }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Essential Skills</h3>
+        <ul>
+            {% for s in skills %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{{ url_for('index') }}" class="back-link">← Go back and try another profile</a>
+    </div>
+</div>
+</body>
+</html>
